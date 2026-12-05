@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import { posts } from '../../data/writing';
+
+const sorted = [...posts].sort((a, b) => +new Date(b.date) - +new Date(a.date));
+---
+<Base title="Writing" active="writing">
+  <PageIntro
+    label="Writing"
+    title="Notes, essays, fragments."
+    text="Short-form writing kept close to the work. Add markdown or extend the data file."
+  />
+  <section>
+    {sorted.map((post) => (
+      <article class="row">
+        <p class="mono muted meta">{post.date}</p>
+        <div>
+          <h2 class="name"><a class="link" href={`/writing/${post.slug}`}>{post.title}</a></h2>
+          <p class="summary muted">{post.excerpt}</p>
+        </div>
+      </article>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .row {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 24px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .name {
+    font-size: 1.7rem;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  .link:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .summary {
+    margin-top: 10px;
+    max-width: 680px;
+    line-height: 1.65;
+  }
+  @media (max-width: 800px) {
+    .row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+</style>

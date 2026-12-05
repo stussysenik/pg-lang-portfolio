@@ -1,0 +1,52 @@
+---
+interface Props {
+  label: string;
+  title: string;
+  text?: string;
+}
+
+const { label, title, text } = Astro.props;
+---
+<section class="intro">
+  <p class="mono muted label">{label}</p>
+  <div class="intro-body">
+    <h1 class="title">{title}</h1>
+    {text && <p class="text muted">{text}</p>}
+  </div>
+</section>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 24px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 0;
+  }
+  .label {
+    padding-top: 8px;
+  }
+  .title {
+    font-size: clamp(2rem, 5vw, 4.2rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    max-width: 900px;
+  }
+  .text {
+    margin-top: 24px;
+    max-width: 640px;
+    font-size: 1.05rem;
+    line-height: 1.55;
+  }
+  @media (max-width: 800px) {
+    .intro {
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding-bottom: 28px;
+    }
+    .label {
+      padding-top: 0;
+    }
+  }
+</style>

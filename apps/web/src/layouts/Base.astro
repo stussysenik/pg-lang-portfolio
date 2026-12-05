@@ -1,0 +1,59 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+import Nav from '../components/Nav.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  active?: string;
+}
+
+const { title, description = site.description, active = '' } = Astro.props;
+const pageTitle = title ? `${title} — ${site.title}` : site.title;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <Nav active={active} />
+    <main class="page">
+      <slot />
+    </main>
+    <footer class="footer">
+      <div class="footer-inner">
+        <span class="mono muted">{site.title}</span>
+        <span class="mono muted">{site.location}</span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .footer {
+    width: min(var(--max), calc(100% - 48px));
+    margin: 0 auto;
+    padding: 0 0 28px;
+  }
+  .footer-inner {
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  @media (max-width: 800px) {
+    .footer {
+      width: min(var(--max), calc(100% - 32px));
+    }
+    .footer-inner {
+      flex-direction: column;
+    }
+  }
+</style>

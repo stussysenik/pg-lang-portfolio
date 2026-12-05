@@ -1,0 +1,74 @@
+---
+import type { FeedItem } from '../data/feed';
+
+interface Props {
+  items: FeedItem[];
+}
+
+const { items } = Astro.props;
+---
+<div class="feed">
+  {items.map((item) => (
+    <article class="row">
+      <p class="date mono muted">{item.date}</p>
+      <div class="body">
+        {item.href ? (
+          <a class="title link" href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel={item.href.startsWith('http') ? 'noreferrer' : undefined}>
+            {item.title}
+          </a>
+        ) : (
+          <p class="title">{item.title}</p>
+        )}
+        {item.note && <p class="note muted">{item.note}</p>}
+      </div>
+    </article>
+  ))}
+</div>
+
+<style>
+  .feed {
+    display: flex;
+    flex-direction: column;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 24px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+  .date {
+    padding-top: 2px;
+    white-space: nowrap;
+  }
+  .title {
+    font-size: 1.35rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    max-width: 720px;
+  }
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    text-decoration-color: #b9b7b2;
+    transition: text-decoration-color 160ms ease;
+  }
+  .link:hover {
+    text-decoration-color: var(--fg);
+  }
+  .note {
+    margin-top: 10px;
+    max-width: 640px;
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+  @media (max-width: 800px) {
+    .row {
+      grid-template-columns: 1fr;
+      gap: 6px;
+      padding: 16px 0;
+    }
+  }
+</style>
