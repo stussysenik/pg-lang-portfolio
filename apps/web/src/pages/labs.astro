@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
+import SignalLayer from '../layers/SignalLayer';
 import { labs } from '../data/labs';
 ---
 <Base title="Labs" active="labs">
@@ -9,6 +10,7 @@ import { labs } from '../data/labs';
     title="Experiments in progress."
     text="Prototypes, tools, and small studies. Some are active, some are unfinished by design."
   />
+  <SignalLayer client:load />
   <section class="list">
     {labs.map((item) => (
       <article class="row">

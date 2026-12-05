@@ -13,7 +13,7 @@ export const site = {
     { label: 'Artifacts', href: '/artifacts', key: 'artifacts' },
     { label: 'Writing', href: '/writing', key: 'writing' },
     { label: 'Academic', href: '/academic', key: 'academic' },
-    { label: 'Media', href: '/media', key: 'media' },
+    { label: 'Photo/Video', href: '/photo/video', key: 'media' },
     { label: 'CV', href: '/cv', key: 'cv' }
   ],
   socials: [
