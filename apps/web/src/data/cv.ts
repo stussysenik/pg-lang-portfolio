@@ -2,7 +2,7 @@ export const cv = {
   name: 'Your Name',
   role: 'Designer / Developer',
   summary:
-    'A short bio lives here. Keep it factual: what you make, what you care about, and where you are based.',
+    'A short bio belongs here. Keep it factual: what you make, what you care about, and where you are based.',
   experience: [
     {
       period: '2024 — Present',
@@ -22,7 +22,7 @@ export const cv = {
       period: '2018 — 2022',
       title: 'B.A. / B.S. Program',
       place: 'University Name',
-      detail: 'Replace with your real academic background.'
+      detail: 'Replace with your academic background.'
     }
   ],
   skills: ['Art Direction', 'Astro', 'React', 'TypeScript', 'Research', 'Writing'],

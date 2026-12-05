@@ -19,7 +19,7 @@ export const labs: Lab[] = [
   },
   {
     slug: 'local-first-notes',
-    title: 'Local-first Notes',
+    title: 'Local-First Notes',
     year: '2026',
     status: 'draft',
     summary: 'A plain notes tool that keeps state close to the user.',

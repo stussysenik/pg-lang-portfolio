@@ -22,38 +22,57 @@ const pageTitle = title ? `${title} — ${site.title}` : site.title;
     <title>{pageTitle}</title>
   </head>
   <body>
+    <a class="skip-link mono" href="#content">Skip to content</a>
     <Nav active={active} />
-    <main class="page">
+    <main class="page" id="content">
       <slot />
     </main>
     <footer class="footer">
       <div class="footer-inner">
-        <span class="mono muted">{site.title}</span>
-        <span class="mono muted">{site.location}</span>
+        <p class="mono muted">{site.title}</p>
+        <p class="mono muted">{site.location}</p>
       </div>
     </footer>
   </body>
 </html>
 
 <style>
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: 12px;
+    padding: 8px 10px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--fg);
+    transform: translateY(-160%);
+    z-index: 100;
+    transition: transform 160ms ease;
+  }
+  .skip-link:focus {
+    transform: translateY(0);
+  }
   .footer {
-    width: min(var(--max), calc(100% - 48px));
+    width: min(var(--max), calc(100% - 64px));
     margin: 0 auto;
-    padding: 0 0 28px;
+    padding: 0 0 32px;
   }
   .footer-inner {
     border-top: 1px solid var(--line);
-    padding-top: 18px;
+    padding-top: 20px;
     display: flex;
     justify-content: space-between;
     gap: 16px;
+    align-items: baseline;
   }
   @media (max-width: 800px) {
     .footer {
-      width: min(var(--max), calc(100% - 32px));
+      width: min(var(--max), calc(100% - 40px));
     }
     .footer-inner {
       flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
     }
   }
 </style>

@@ -21,7 +21,7 @@ export const artifacts: Artifact[] = [
     title: 'Portfolio Template',
     year: '2026',
     type: 'Template',
-    summary: 'This Astro + React monorepo starter, kept intentionally small.'
+    summary: 'This Astro and React monorepo starter, kept intentionally small.'
   },
   {
     slug: 'archive-system',

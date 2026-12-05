@@ -7,13 +7,13 @@ interface Props {
 
 const { items } = Astro.props;
 ---
-<div class="feed">
+<ul class="feed">
   {items.map((item) => (
-    <article class="row">
+    <li class="row">
       <p class="date mono muted">{item.date}</p>
       <div class="body">
         {item.href ? (
-          <a class="title link" href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel={item.href.startsWith('http') ? 'noreferrer' : undefined}>
+          <a class="title link" href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel={item.href.startsWith('http') ? 'noreferrer noopener' : undefined}>
             {item.title}
           </a>
         ) : (
@@ -21,54 +21,50 @@ const { items } = Astro.props;
         )}
         {item.note && <p class="note muted">{item.note}</p>}
       </div>
-    </article>
+    </li>
   ))}
-</div>
+</ul>
 
 <style>
-  .feed {
-    display: flex;
-    flex-direction: column;
-  }
+  .feed { display: flex; flex-direction: column; margin: 0; padding: 0; }
   .row {
     display: grid;
-    grid-template-columns: 180px minmax(0, 1fr);
-    gap: 24px;
-    padding: 18px 0;
+    grid-template-columns: var(--col) minmax(0, 1fr);
+    gap: var(--gap);
+    padding: 16px 0;
     border-bottom: 1px solid var(--line);
-    align-items: start;
+    align-items: baseline;
   }
-  .date {
-    padding-top: 2px;
-    white-space: nowrap;
-  }
+  .row:first-child { padding-top: 0; }
+  .row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .date { white-space: nowrap; font-variant-numeric: tabular-nums; }
   .title {
-    font-size: 1.35rem;
-    line-height: 1.2;
+    font-size: 1.25rem;
+    line-height: 1.25;
     letter-spacing: -0.02em;
-    max-width: 720px;
+    max-width: 42rem;
   }
   .link {
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
-    text-decoration-color: #b9b7b2;
-    transition: text-decoration-color 160ms ease;
+    text-decoration-color: #b8b5af;
+    transition: text-decoration-color 180ms ease, color 180ms ease;
   }
   .link:hover {
     text-decoration-color: var(--fg);
   }
   .note {
-    margin-top: 10px;
-    max-width: 640px;
-    font-size: 0.98rem;
-    line-height: 1.6;
+    margin-top: 8px;
+    max-width: 38rem;
+    font-size: 0.9375rem;
+    line-height: 1.65;
   }
   @media (max-width: 800px) {
     .row {
       grid-template-columns: 1fr;
-      gap: 6px;
-      padding: 16px 0;
+      gap: 4px;
+      padding: 14px 0;
     }
   }
 </style>

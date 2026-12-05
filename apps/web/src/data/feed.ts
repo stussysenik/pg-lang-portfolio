@@ -3,39 +3,32 @@ export type FeedItem = {
   title: string;
   href?: string;
   note?: string;
-  kind?: 'link' | 'note' | 'image';
-  image?: string;
 };
 
 export const feed: FeedItem[] = [
   {
-    date: '26-03-05',
-    title: 'Good Flirts.',
-    href: 'https://youtu.be/N8bI6FYLqgc',
-    kind: 'link'
+    date: '2026-03-05',
+    title: 'Good Flirts',
+    href: 'https://youtu.be/N8bI6FYLqgc'
   },
   {
-    date: '26-02-23',
-    title: 'Birds & the Bees.',
-    href: 'https://youtu.be/8sAVQWKgMjg',
-    kind: 'link'
+    date: '2026-02-23',
+    title: 'Birds & the Bees',
+    href: 'https://youtu.be/8sAVQWKgMjg'
   },
   {
-    date: '26-02-20',
-    title: 'Ca$ino.',
-    href: 'https://babykeem.lnk.to/casino',
-    kind: 'link'
+    date: '2026-02-20',
+    title: 'Ca$ino',
+    href: 'https://babykeem.lnk.to/casino'
   },
   {
-    date: '25-07-31',
+    date: '2025-07-31',
     title: 'Project 3 Agency',
-    note: 'A note on structure, service, and building in public.',
-    kind: 'note'
+    note: 'A note on structure, service, and building in public.'
   },
   {
-    date: '25-05-29',
-    title: 'A study in restraint.',
-    note: 'The interface should disappear when the work is good.',
-    kind: 'note'
+    date: '2025-05-29',
+    title: 'A study in restraint',
+    note: 'The interface should disappear when the work is good.'
   }
 ];

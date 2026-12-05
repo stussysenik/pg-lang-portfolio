@@ -1,11 +1,12 @@
 export const site = {
   name: 'pg-lang',
   title: 'pgLang',
-  description: 'A minimalist one-page portfolio / studio template inspired by pg-lang.com.',
+  description: 'A minimalist one-page portfolio template inspired by the editorial clarity of pg-lang.com.',
   url: 'https://pg-lang.com',
   email: 'hello@pg-lang.com',
   location: 'Los Angeles / Worldwide',
-  intro: 'An at-service company. Language for ideas, systems, and artifacts.',
+  intro: 'Language for ideas, systems, and artifacts.',
+  sub: 'A one-page portfolio and studio archive. Edit the content in data files and keep the structure quiet.',
   nav: [
     { label: 'Index', href: '#index', key: 'index' },
     { label: 'Labs', href: '#labs', key: 'labs' },
